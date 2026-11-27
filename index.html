@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech Consultant Exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===================== TEACHER SETTINGS =====================
+   Paste your Exam Gem share link between the quotes below.      */
+</style>
+<script>
+  const GEM_LINK = "PASTE-YOUR-GEM-LINK-HERE";
+  const CLASSROOM_LINK = "https://classroom.google.com";
+</script>
+<style>
+:root{
+  --ink:#1F2937; --muted:#4B5563; --line:#D1D5DB; --bg:#F3F4F6; --card:#FFFFFF;
+  --d0:#1F2937; --d1:#2563EB; --d2:#047857; --d3:#7C3AED; --d4:#B91C1C; --d5:#C2410C;
+  --t1:#DBEAFE; --t2:#D1FAE5; --t3:#EDE9FE; --t4:#FEE2E2; --t5:#FFEDD5;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",Arial,sans-serif;font-size:18px;line-height:1.45}
+a{color:inherit}
+header{background:var(--d0);color:#fff;padding:20px 16px 0}
+.wrap{max-width:980px;margin:0 auto}
+header h1{margin:0 0 4px;font-size:30px}
+header p{margin:0 0 16px;color:#D1D5DB;font-size:17px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:0;scrollbar-width:thin}
+nav button{flex:0 0 auto;border:0;border-radius:10px 10px 0 0;padding:12px 16px;font:inherit;font-weight:700;font-size:17px;cursor:pointer;background:#374151;color:#E5E7EB}
+nav button[aria-selected="true"]{background:var(--bg);color:var(--ink)}
+nav button .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+main{padding:20px 16px 60px}
+section[hidden]{display:none}
+.banner{border-radius:14px;color:#fff;padding:20px 22px;margin-bottom:18px}
+.banner h2{margin:0;font-size:30px}
+.banner p{margin:6px 0 0;font-size:18px}
+.card{background:var(--card);border-radius:14px;padding:18px 20px;margin-bottom:16px;border:1px solid var(--line)}
+.card h3{margin:0 0 10px;font-size:21px}
+.checklist{list-style:none;margin:0;padding:0}
+.checklist li{border-top:1px solid var(--line)}
+.checklist li:first-child{border-top:0}
+.checklist label{display:flex;gap:14px;align-items:flex-start;padding:12px 4px;cursor:pointer}
+.checklist input{width:24px;height:24px;flex:0 0 auto;margin-top:2px;accent-color:var(--ink)}
+.checklist .slide{font-weight:700;min-width:84px}
+.checklist .tag{display:inline-block;font-size:14px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:1px 10px;margin-left:6px;white-space:nowrap;background:#F9FAFB}
+.checklist input:checked ~ span{color:#9CA3AF;text-decoration:line-through}
+.progress{font-weight:700;margin:8px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:10px;padding:12px 16px;border:2px solid var(--ink);background:#fff}
+.btn.solid{background:var(--ink);color:#fff}
+.stop{background:#FEF3C7;border:2px solid #D97706;border-radius:14px;padding:16px 20px;font-weight:700;margin-bottom:16px}
+.tags{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.tagcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#F9FAFB}
+.tagcard b{display:block;font-size:18px}
+ol.rules li,ul.rules li{margin-bottom:6px}
+.clients{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:18px}
+.clients button{font:inherit;font-weight:700;text-align:left;border:2px solid var(--line);border-radius:12px;background:#fff;padding:12px 14px;cursor:pointer}
+.clients button small{display:block;font-weight:400;color:var(--muted);font-size:15px}
+.clients button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+.clients button[aria-pressed="true"] small{color:#D1D5DB}
+.profile h3{display:flex;align-items:center;gap:10px}
+.daypill{font-size:13px;color:#fff;border-radius:999px;padding:2px 10px;font-weight:700;white-space:nowrap}
+.msg{font-family:ui-monospace,Consolas,monospace;font-size:16px;background:#F9FAFB;border:1px dashed #9CA3AF;border-radius:10px;padding:12px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.profile ul{margin:6px 0 0;padding-left:22px}
+.profile p{margin:6px 0}
+.budget{font-size:24px;font-weight:700}
+.hint{color:var(--muted);font-size:16px}
+@media (max-width:600px){body{font-size:17px}.banner h2{font-size:25px}.checklist .slide{min-width:70px}}
+@media print{nav,.btns{display:none}section[hidden]{display:block}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Semester Exam: Tech Consultant</h1>
+    <p>You are a tech consultant. Your client needs a technology plan. You have 5 class days.</p>
+    <nav role="tablist" id="tabs"></nav>
+  </div>
+</header>
+<main><div class="wrap" id="panels"></div></main>
+
+<script>
+const DAYS = [
+  { n:1, title:"Meet Your Client and Put AI to Work", goal:"Pick your client, then write a strong prompt, run it, check it and fix it.",
+    tasks:[[1,"Fill in the title slide: your client, your name, your company name","🧠"],
+           [4,"Meet your client","🧠"],[5,"Build your prompt","🧠"],[6,"Run your prompt in the Exam Gem","🤖"],
+           [7,"Check the answer","🔍"],[8,"Debug your prompt","🤖"]],
+    profile:["AI wish"] },
+  { n:2, title:"Build the Computer System", goal:"Build your client a computer on PCPartPicker that stays under budget, then explain it.",
+    tasks:[[10,"Build it on PCPartPicker","🔍"],[11,"Explain your parts","🧠"],[12,"Operating system and software","🔍"],
+           [13,"Follow the data","🧠"],[14,"Troubleshooting guide","🔍"]],
+    profile:["The new computer","Budget"] },
+  { n:3, title:"Data, AI and Smart Devices", goal:"Find what data your client collects, how AI and smart devices could use it, and whether they should.",
+    tasks:[[16,"Data your client collects","🧠"],[17,"How AI could use the data","🔍"],[18,"Smart device pick","🤖"],
+           [19,"Read the privacy policy","🔍"],[20,"Just because we can, should we?","🧠"]],
+    profile:["Data they collect","Privacy policy to read","Should we?"] },
+  { n:4, title:"Security and Privacy", goal:"Spot the scam, rank the risks, and recommend fixes with honest tradeoffs.",
+    tasks:[[22,"Spot the scam","🧠"],[23,"Risk table","🧠"],[24,"Fixes and their tradeoffs","🔍"],
+           [25,"Privacy vs. security","🧠"],[26,"AI-powered scams","🤖"]],
+    profile:["Suspicious message","Problems","Privacy vs. security"] },
+  { n:5, title:"Rights, Recommendations and Reflection", goal:"Use images the right way, give your final advice, finish your AI Log and look back.",
+    tasks:[[28,"Use images the right way","🧠"],[29,"Where AI can help you","🧠"],[30,"Your top 3","🧠"],
+           [31,"AI Log: make sure every AI use is listed","🧠"],[32,"Reflection","🧠"],
+           [0,"Final check: scroll through all 32 slides. No box still says \"Type here.\"","✅"],
+           [0,"Turn in your slides on Google Classroom","✅"]],
+    profile:["Image they need"] },
+];
+const TAGNAME = {"🧠":"🧠 Own brain","🤖":"🤖 Use AI","🔍":"🔍 Use AI, then check","✅":"✅ Finish"};
+
+const CLIENTS = [
+ { id:"auto", name:"Ridgeline Auto & Tire", kind:"Auto repair shop",
+   who:"A family-owned repair shop with 3 service bays and 7 employees. They do oil changes, brakes, tires and engine repair for about 40 cars a week.",
+   people:["Owner (runs the front desk most mornings)","Service writer (writes repair orders and talks to customers)","5 mechanics"],
+   tech:["A 9-year-old front-desk computer that takes 6 minutes to start","A card reader (Square) for payments","One shop Wi-Fi network. Customers in the waiting room use it too. The password, ridgeline1, is on a sign on the wall","One email account that everyone shares","A security camera over the parking lot"],
+   problems:["Everyone logs in to the computer with the same account","The password for the shop software is on a sticky note on the monitor","All repair records are only on the old computer. There is no backup","Last month the service writer opened an attachment from a fake parts supplier"],
+   aiwish:"The owner wants AI to explain repairs in plain words customers understand, and to figure out which customers are due for an oil change so the shop can send reminders.",
+   computer:["Run the shop's repair-order software in a web browser","Look up repair manuals and wiring diagrams","Run car diagnostic software that connects to a scan tool by USB","Print invoices"],
+   budget:"$900", budgetNote:"for the computer tower only. They already have a monitor, keyboard, mouse and printer.",
+   data:["Customer names, phone numbers and addresses","Vehicle info: make, model, VIN and license plate","Mileage at every visit and full repair history","Card payments","Which devices join the waiting-room Wi-Fi and when","Parking lot camera video"],
+   policy:"Square (the card reader company). Search: Square privacy notice",
+   shouldwe:"A data company offers to sell the shop a list of local car owners whose cars are \"probably due\" for repairs, based on data their cars send to the carmaker. The shop could send them ads. Should they buy it?",
+   phish:"From: AutoParts Direct Billing <billing@autopartz-direct.co>\nSubject: OVERDUE: Invoice #44871 - Account will be suspended\n\nDear Customer,\n\nYour account is 30 days past due. Open the attached invoice and pay within 24 hours to avoid suspension of your parts ordering account.\n\nAttachment: Invoice_44871.zip\n\nAutoParts Direct Accounts Team",
+   pvs:"Customers have argued about what a mechanic told them. The owner wants cameras with audio recording in the waiting room and at the front desk. It would settle arguments and stop theft, but it records every customer conversation.",
+   image:"A photo of a car or tire for a new flyer and the shop's website." },
+
+ { id:"league", name:"Valley Youth Soccer League", kind:"Youth sports league",
+   who:"A volunteer-run soccer league with 320 players ages 5 to 14 on 24 teams. Games are Saturday mornings on 4 fields at the town park. A small clubhouse at the park has a desk and Wi-Fi.",
+   people:["A board of 5 volunteer parents","28 volunteer coaches","Teen referees"],
+   tech:["Online registration and payments through TeamSnap","A shared Google Sheet of every player, set so anyone with the link can view it","Clubhouse Wi-Fi with no password","One league email account. Its password is the year the league started, and all 5 board members know it","A borrowed laptop that one coach left at a gas station last season (it had the rosters on it)"],
+   problems:["The player spreadsheet link has been texted to dozens of people","Parents post game photos that tag kids with full names and jersey numbers","The league email password is weak and shared","The clubhouse Wi-Fi is open to anyone at the park"],
+   aiwish:"The board wants AI to build the season's game schedule for 24 teams on 4 fields without conflicts, and to write the weekly email to families.",
+   computer:["Check in families on registration night","Print rosters, schedules and name tags","Edit highlight videos for the end-of-season banquet","Show the schedule on a TV in the clubhouse"],
+   budget:"$800", budgetNote:"for the computer tower only. A TV and keyboard are donated.",
+   data:["Player names, birthdates, schools and photos","Parents' names, emails and phone numbers","Allergy and emergency contact information","Which families asked for help paying fees","Payments through TeamSnap","Which parents open the weekly email and click its links"],
+   policy:"TeamSnap. Search: TeamSnap privacy policy (look for a section about children)",
+   shouldwe:"A company offers an AI app that watches game video and gives every player a skill score. The board could use the scores to split players into \"fair\" teams. Should the league use it?",
+   phish:"TEXT MESSAGE from (219) 555-0148:\n\nTeamSnap ALERT: Your registration payment for Valley Youth Soccer FAILED. Update your card within 12 hrs or your child's roster spot will be released: teamsnap-payments.help/update",
+   pvs:"After a stranger was seen near the fields, the board wants cameras with face recognition at the parking lot. The cameras would flag anyone not on an approved pickup list. That means scanning the face of every parent, sibling and grandparent who comes to a game.",
+   image:"A soccer ball or soccer action photo for the league website and registration flyer." },
+
+ { id:"church", name:"Grace Community Church Office", kind:"Church office",
+   who:"A church of about 180 members with a small office open on weekdays. Sunday services are livestreamed for members who cannot attend.",
+   people:["Pastor","Part-time office manager","4 volunteers on the Sunday tech team"],
+   tech:["A 2015 desktop computer that overheats during the livestream","Planning Center for the member directory, giving records and kids' check-in","A prayer request list in a shared document","The pastor's email address is listed on the church website","Former volunteers still have logins to the livestream and website accounts"],
+   problems:["The member directory (with home addresses) is a PDF emailed to everyone","The livestream computer has not had updates in 2 years","Volunteers browse random websites on the livestream computer","Old volunteer logins were never turned off"],
+   aiwish:"The pastor wants AI to turn each sermon into a short summary for the weekly newsletter, and to make background images for the worship slides.",
+   computer:["Make the weekly bulletin and worship slides","Run the Sunday livestream from two cameras","Edit sermon videos and upload them","Handle email and the member directory"],
+   budget:"$1,400", budgetNote:"for the computer tower only. They already have monitors, cameras and a keyboard and mouse.",
+   data:["Members' names, addresses, phone numbers and birthdays","Family members, including children","Giving (donation) records","Prayer requests, which are often very private","Kids' check-in records with photos","Livestream viewer counts and locations"],
+   policy:"Planning Center. Search: Planning Center privacy policy",
+   shouldwe:"The office manager wants to paste the private prayer request list into an AI tool so it can write the weekly prayer email faster. Should she?",
+   phish:"From: Pastor James <pastor.james.gcc@gmail.com>\nSubject: Quick favor\n\nAre you in the office? I'm stuck in a meeting and need you to pick up 5 Apple gift cards ($100 each) for a family in need. I'll pay you back today. Don't call, I can't talk. Just reply with photos of the card codes.\n\nPastor J\nSent from my mobile",
+   pvs:"The kids' check-in system takes a photo of each child and the adult who drops them off. Leaders want to keep the photos forever and let all volunteers see them, to make pickup safer. Some parents are uneasy about it.",
+   image:"A photo of a sunrise, a cross or nature for the worship slides and livestream background." },
+
+ { id:"retail", name:"Main Street Threads", kind:"Clothing store",
+   who:"A clothing boutique downtown that also sells online and on Instagram. About half of its sales are now online.",
+   people:["Owner","4 part-time employees (two are high school students)"],
+   tech:["Shopify for the online store and the in-store register (on an iPad)","A loyalty program where customers give their phone number at checkout","Customer Wi-Fi on the same network as the register","Security cameras inside the store","Instagram account run by the owner"],
+   problems:["Every employee knows the owner's Shopify password, including one who quit","The register iPad has not been updated in a year","The inventory spreadsheet is only on the owner's laptop","The owner almost clicked a fake \"copyright violation\" message on Instagram"],
+   aiwish:"The owner wants AI to write product descriptions, and to predict what each customer will buy next so the store can text them personal offers.",
+   computer:["Edit product photos","Run the online store and update inventory","Print shipping labels","Make Instagram videos"],
+   budget:"$1,100", budgetNote:"for the computer tower only. The owner has a monitor, keyboard, mouse and label printer.",
+   data:["Names, emails and phone numbers (loyalty program)","Every purchase, size and return","What online shoppers look at but do not buy","Card payments","Instagram likes, comments and messages","In-store camera video"],
+   policy:"Shopify. Search: Shopify consumer privacy policy",
+   shouldwe:"An AI tool could show different online prices to different shoppers based on what it predicts each one is willing to pay. The store would make more money. Should they turn it on?",
+   phish:"INSTAGRAM DIRECT MESSAGE from @meta.support.appeals.team:\n\nYour account has been reported for copyright infringement and will be permanently deleted in 24 hours. If you believe this is a mistake, verify your account here to appeal: meta-appeal-center.com/verify\n\nMeta Support Team",
+   pvs:"A camera company sells AI cameras that track how long each shopper looks at each rack and recognize returning customers by their face. It would cut shoplifting and show which displays work, but shoppers would not know they are being tracked.",
+   image:"Photos for the website and Instagram. The owner wants to use pictures from a big brand's website and a popular song in a video." },
+
+ { id:"farm", name:"Prairie Creek Family Farm", kind:"Family farm",
+   who:"A 1,800-acre corn and soybean farm run by one family. In the summer they also run a farm stand that sells sweet corn and produce.",
+   people:["The owner and his wife","Their two adult children","2 seasonal workers"],
+   tech:["GPS-guided tractor and combine that upload planting and harvest data to John Deere Operations Center","Wireless soil-moisture sensors in the fields","A drone that photographs the fields","Grain bin monitors that send alerts","A card reader at the farm stand","One old laptop that holds everything"],
+   problems:["All farm records are on one laptop with no backup","The Wi-Fi password, cornfarm, has never been changed","The sensor app uses the same password as the farm's bank account","A grain elevator in the next county was hit by ransomware last fall and could not accept grain for a week"],
+   aiwish:"The family wants AI to figure out how much fertilizer each part of each field needs, and to spot crop disease in the drone photos.",
+   computer:["Run field-mapping software","Process hundreds of drone photos into field maps","Track yields, costs and grain sales","Keep the farm stand's bookkeeping"],
+   budget:"$1,600", budgetNote:"for the computer tower only. They will reuse their monitor, keyboard and mouse.",
+   data:["Yield for every part of every field","GPS maps of where the equipment drove","Soil moisture and weather readings","Fertilizer and chemical records","Drone photos (some show neighbors' land)","Farm stand card payments and an email list"],
+   policy:"John Deere Operations Center. Search: John Deere data privacy statement",
+   shouldwe:"An equipment company offers a 10% discount if the farm shares all its field data. The company would use it to train AI and sell farming advice to other farmers. Should the farm share it?",
+   phish:"From: GreenField Equipment Cloud <security@greenfield-equipcloud.net>\nSubject: Unusual sign-in detected - machine data will be locked\n\nWe detected a sign-in to your account from Kyiv, Ukraine. To protect your field data, your account will be LOCKED in 2 hours.\n\nConfirm your username and password here: greenfield-equipcloud.net/secure-login\n\nGreenField Security Team",
+   pvs:"Thieves stole fuel and two GPS units from the farmyard. The owner wants cameras on every building, recording all day. They would also film the neighbors' driveway and the workers every minute they are on the farm.",
+   image:"A photo of a cornfield or tractor for the farm stand sign, plus a new logo. A family member wants AI to make the logo." },
+];
+
+const $ = s => document.querySelector(s);
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const color = n => `var(--d${n})`;
+
+const gemReady = GEM_LINK && GEM_LINK.startsWith("http");
+const LINKS = {
+  gem: gemReady ? `<a class="btn solid" href="${esc(GEM_LINK)}" target="_blank" rel="noopener">Open the Exam Gem</a>` : `<span class="btn">Exam Gem link coming soon</span>`,
+  classroom: `<a class="btn" href="${esc(CLASSROOM_LINK)}" target="_blank" rel="noopener">Open your slides (Google Classroom)</a>`,
+  ppp: `<a class="btn" href="https://pcpartpicker.com/list/" target="_blank" rel="noopener">PCPartPicker</a>`,
+  openverse: `<a class="btn" href="https://openverse.org" target="_blank" rel="noopener">Openverse</a>`,
+  commons: `<a class="btn" href="https://commons.wikimedia.org" target="_blank" rel="noopener">Wikimedia Commons</a>`,
+};
+const DAYLINKS = {1:["classroom","gem"],2:["classroom","ppp","gem"],3:["classroom","gem"],4:["classroom","gem"],5:["classroom","openverse","commons"]};
+
+function clientSection(c, label, dayN, html){
+  return `<div class="card profile"><h3>${esc(label)} <span class="daypill" style="background:${color(dayN)}">Day ${dayN}</span></h3>${html}</div>`;
+}
+const ul = a => `<ul>${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+
+function profileHTML(c, onlyDay){
+  const parts = [
+    [0,"About the client", `<p>${esc(c.who)}</p><p><b>People:</b></p>${ul(c.people)}<p><b>Technology they have now:</b></p>${ul(c.tech)}`],
+    [1,"AI wish", `<p>${esc(c.aiwish)}</p>`],
+    [2,"The new computer", `<p class="budget">Budget: ${esc(c.budget)}</p><p class="hint">${esc(c.budgetNote)}</p><p><b>The computer must be able to:</b></p>${ul(c.computer)}`],
+    [3,"Data they collect", ul(c.data)],
+    [3,"Privacy policy to read", `<p>${esc(c.policy)}</p>`],
+    [3,"Should we?", `<p>${esc(c.shouldwe)}</p>`],
+    [4,"Suspicious message", `<div class="msg">${esc(c.phish)}</div><p class="hint">This is a practice example. Do not visit any links in it.</p>`],
+    [4,"Problems", ul(c.problems)],
+    [4,"Privacy vs. security", `<p>${esc(c.pvs)}</p>`],
+    [5,"Image they need", `<p>${esc(c.image)}</p>`],
+  ];
+  return parts.filter(p => onlyDay == null ? true : p[0] === onlyDay)
+              .map(p => p[0] === 0 ? `<div class="card profile"><h3>${esc(c.name)}: ${p[1]}</h3>${p[2]}</div>` : clientSection(c, p[1], p[0], p[2])).join("");
+}
+
+function clientPicker(id, onlyDay){
+  const cur = store.get("client") || "";
+  const btns = CLIENTS.map(c => `<button type="button" data-client="${c.id}" aria-pressed="${c.id===cur}">${esc(c.name)}<small>${esc(c.kind)}</small></button>`).join("");
+  const c = CLIENTS.find(x => x.id === cur);
+  const body = c ? profileHTML(c, onlyDay) : `<div class="card"><p>Tap your client above to see their profile.</p></div>`;
+  return `<div class="clients" id="${id}">${btns}</div><div>${body}</div>`;
+}
+
+function startPanel(){
+  return `
+  <div class="banner" style="background:var(--d0)"><h2>Start here</h2><p>Read this on Day 1. Come back any time.</p></div>
+  <div class="stop">Last 8 minutes of every class: Chromebook closed. You will get a paper checkpoint.</div>
+  <div class="card"><h3>The rules</h3><ul class="rules">
+    <li>You work <b>alone</b>, and only <b>during class</b>.</li>
+    <li>Your slides are in <b>Google Classroom</b>: "EXAM PROJECT". Open them there every day.</li>
+    <li>Each day has a tab on this page. It lists the slides to finish. Check them off as you go.</li>
+    <li>Every dashed box gets an answer. Replace the words "Type here."</li>
+    <li>Do not add, delete or move slides.</li>
+    <li>If you miss a day, catch up on those slides and do that day's paper checkpoint when you come back.</li>
+  </ul></div>
+  <div class="card"><h3>The AI tags</h3><p>Every slide has one tag at the top right. Follow it.</p><div class="tags">
+    <div class="tagcard"><b>🧠 Own brain · No AI</b>Your thinking, your words. No Gemini at all.</div>
+    <div class="tagcard"><b>🤖 Use AI</b>Use the Exam Gem. Then add a row to the AI Log on Slide 31.</div>
+    <div class="tagcard"><b>🔍 Use AI, then check it</b>Use the Exam Gem, then prove it with a real website. Log it on Slide 31.</div>
+  </div></div>
+  <div class="card"><h3>Pick your client</h3><p class="hint">Your choice is saved on this Chromebook. Write your client on Slide 1.</p>${clientPicker("pick0", null)}</div>
+  <div class="card"><h3>Links</h3><div class="btns">${LINKS.classroom}${LINKS.gem}</div></div>`;
+}
+
+function dayPanel(d){
+  const items = d.tasks.map((t,i) => {
+    const key = `d${d.n}_${i}`;
+    const checked = store.get(key) === "1" ? "checked" : "";
+    const slide = t[0] ? `Slide ${t[0]}` : "Finish";
+    return `<li><label><input type="checkbox" data-key="${key}" ${checked}><span><span class="slide">${slide}</span> ${esc(t[1])} <span class="tag">${TAGNAME[t[2]]}</span></span></label></li>`;
+  }).join("");
+  const links = DAYLINKS[d.n].map(k => LINKS[k]).join("");
+  return `
+  <div class="banner" style="background:${color(d.n)}"><h2>Day ${d.n}: ${esc(d.title)}</h2><p>${esc(d.goal)}</p></div>
+  <div class="card"><h3>Today's slides</h3><ul class="checklist" data-day="${d.n}">${items}</ul><p class="progress" id="prog${d.n}"></p></div>
+  <div class="card"><h3>Links for today</h3><div class="btns">${links}</div></div>
+  <div class="stop">Used AI today? Add a row to the AI Log (Slide 31) before class ends.<br>Last 8 minutes: Chromebook closed, paper checkpoint.</div>
+  <div class="card"><h3>Your client: what you need today</h3>${clientPicker("pick"+d.n, d.n)}</div>`;
+}
+
+function clientsPanel(){
+  return `<div class="banner" style="background:var(--d0)"><h2>All client profiles</h2><p>Everything about your client in one place.</p></div>${clientPicker("pickAll", null)}`;
+}
+
+const TABS = [
+  {id:"start", label:"Start here", c:"#9CA3AF", html:startPanel},
+  ...DAYS.map(d => ({id:"day"+d.n, label:"Day "+d.n, c:color(d.n), html:()=>dayPanel(d)})),
+  {id:"clients", label:"Client profiles", c:"#9CA3AF", html:clientsPanel},
+];
+
+function render(){
+  const active = store.get("tab") || "start";
+  $("#tabs").innerHTML = TABS.map(t => `<button role="tab" data-tab="${t.id}" aria-selected="${t.id===active}"><span class="dot" style="background:${t.c}"></span>${t.label}</button>`).join("");
+  $("#panels").innerHTML = TABS.map(t => `<section role="tabpanel" id="p_${t.id}" ${t.id===active?"":"hidden"}>${t.html()}</section>`).join("");
+  DAYS.forEach(d => updateProgress(d.n));
+}
+function updateProgress(n){
+  const boxes = document.querySelectorAll(`.checklist[data-day="${n}"] input`);
+  const done = [...boxes].filter(b => b.checked).length;
+  const el = $("#prog"+n);
+  if (el) el.textContent = done === boxes.length ? "All done for today. Go back and make your answers stronger." : `${done} of ${boxes.length} done`;
+}
+document.addEventListener("click", e => {
+  const tab = e.target.closest("[data-tab]");
+  if (tab){ store.set("tab", tab.dataset.tab); render(); window.scrollTo(0,0); return; }
+  const cl = e.target.closest("[data-client]");
+  if (cl){ store.set("client", cl.dataset.client); const y = window.scrollY; render(); window.scrollTo(0,y); }
+});
+document.addEventListener("change", e => {
+  const k = e.target.dataset && e.target.dataset.key;
+  if (k){ store.set(k, e.target.checked ? "1" : "0"); updateProgress(k.slice(1, k.indexOf("_"))); }
+});
+render();
+</script>
+</body>
+</html>
