@@ -6,9 +6,10 @@
 <title>Tech Consultant Exam</title>
 <script>
   /* ===== TEACHER SETTINGS =====
-     EXAM_URL: paste your Apps Script web app link (the one ending in /exec) between the quotes.
-     OPEN: set to true when the exam starts, false to show a "not open yet" message. */
-  const EXAM_URL = "https://script.google.com/a/macros/dmcsemail.org/s/AKfycbx7sEAmm8c9y4gnlZ3Y_cpwDxIMnDIaVOjZR_P3VMNWMZDoAf5jsDS8JEkWLCevlFz7bw/exec";
+     EXAM_URL: where this address sends students. The exam now lives on the course website.
+     Open and close the exam with the "exam" row on the Exam tab of the Registry sheet, not here.
+     OPEN: leave true. */
+  const EXAM_URL = "https://cfda.dmcsemail.org/#/exam";
   const OPEN = true;
 
   if (OPEN && EXAM_URL.startsWith("https")) window.location.replace(EXAM_URL);
